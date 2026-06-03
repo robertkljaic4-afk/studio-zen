@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Zen — Zdrava. Lijepa. Sretna.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #faf6f0;
+      --cream2: #f2ebe1;
+      --green: #4a6e50;
+      --green-dark: #2c4a32;
+      --green-light: #7aaa86;
+      --green-pale: #e8f0e9;
+      --text: #1c2e1f;
+      --text-muted: #7a8c7e;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      background: rgba(250,246,240,0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(74,110,80,0.1);
+      padding: 0 48px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .nav-logo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--green-dark);
+    }
+
+    .nav-logo-tagline {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--green-dark); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-phone {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green-dark);
+      letter-spacing: 0.02em;
+    }
+
+    .btn-book {
+      background: var(--green-dark);
+      color: var(--white);
+      padding: 10px 22px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 100px;
+      transition: background 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+
+    .btn-book:hover { background: var(--green); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    #hero {
+      height: 100vh;
+      min-height: 600px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.05);
+      transition: transform 8s ease;
+    }
+
+    #hero:hover .hero-bg { transform: scale(1); }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(28,46,31,0.75) 0%,
+        rgba(28,46,31,0.2) 50%,
+        rgba(28,46,31,0.1) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 0 48px 80px;
+      max-width: 900px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 7px 16px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 24px;
+    }
+
+    .hero-badge .dot { color: #ffd700; }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(52px, 9vw, 100px);
+      font-weight: 600;
+      line-height: 1.0;
+      color: var(--white);
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.75);
+      max-width: 480px;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn-hero-primary {
+      background: var(--white);
+      color: var(--green-dark);
+      padding: 14px 32px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 100px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-hero-primary:hover { background: var(--cream); transform: translateY(-2px); }
+
+    .btn-hero-ghost {
+      color: rgba(255,255,255,0.8);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s;
+    }
+
+    .btn-hero-ghost:hover { color: var(--white); }
+
+    .hero-rating {
+      position: absolute;
+      bottom: 80px;
+      right: 48px;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 16px 24px;
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .hero-rating-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .hero-rating-stars { color: #ffd700; font-size: 14px; margin: 4px 0; letter-spacing: 2px; }
+
+    .hero-rating-label {
+      font-size: 10px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ── INTRO ── */
+    #intro {
+      background: var(--white);
+      padding: 100px 48px;
+      text-align: center;
+    }
+
+    .intro-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 24px;
+    }
+
+    .intro-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4.5vw, 52px);
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--text);
+      max-width: 800px;
+      margin: 0 auto 48px;
+    }
+
+    .intro-stats {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .intro-stat { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+
+    .intro-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--green-dark);
+      line-height: 1;
+    }
+
+    .intro-stat-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ── WAVE DIVIDER ── */
+    .wave-down {
+      display: block;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+
+    /* ── VALUES ── */
+    #values {
+      background: var(--green);
+      padding: 100px 48px;
+    }
+
+    .values-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+    }
+
+    .value-item { text-align: center; }
+
+    .value-icon {
+      width: 64px;
+      height: 64px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin: 0 auto 20px;
+    }
+
+    .value-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+
+    .value-text {
+      font-size: 14px;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.72);
+    }
+
+    /* ── SERVICES ── */
+    #services {
+      background: var(--cream);
+      padding: 100px 48px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .section-title em { font-style: italic; color: var(--green); }
+
+    .services-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: default;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(44,74,50,0.12);
+    }
+
+    .service-img {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      background: var(--green-pale);
+      position: relative;
+    }
+
+    .service-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .service-card:hover .service-img img { transform: scale(1.05); }
+
+    .service-body { padding: 24px; }
+
+    .service-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .service-desc {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+
+    .service-tag {
+      display: inline-block;
+      background: var(--green-pale);
+      color: var(--green-dark);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+      margin-top: 12px;
+    }
+
+    /* ── REVIEWS ── */
+    #reviews {
+      background: var(--white);
+      padding: 100px 48px;
+    }
+
+    .reviews-top {
+      max-width: 1200px;
+      margin: 0 auto 56px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .reviews-score {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .reviews-score-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 72px;
+      font-weight: 700;
+      color: var(--green-dark);
+      line-height: 1;
+    }
+
+    .reviews-score-right { display: flex; flex-direction: column; gap: 6px; }
+    .reviews-score-stars { color: #e6a817; font-size: 20px; letter-spacing: 3px; }
+    .reviews-score-label { font-size: 12px; color: var(--text-muted); letter-spacing: 0.05em; }
+
+    .reviews-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 20px;
+    }
+
+    .review-card {
+      background: var(--cream);
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .review-card.featured {
+      grid-row: span 2;
+      background: var(--green-dark);
+    }
+
+    .review-stars { color: #e6a817; font-size: 13px; letter-spacing: 2px; }
+
+    .review-card.featured .review-stars { color: #ffd700; }
+
+    .review-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text);
+      font-style: italic;
+      flex: 1;
+    }
+
+    .review-card.featured .review-text { color: rgba(255,255,255,0.9); }
+
+    .review-author {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .review-card.featured .review-author { color: rgba(255,255,255,0.5); }
+
+    /* ── TEAM ── */
+    #team {
+      background: var(--green-dark);
+      padding: 100px 48px;
+    }
+
+    .team-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .team-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .team-header .section-label { color: var(--green-light); }
+    .team-header .section-title { color: var(--white); }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .team-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      gap: 0;
+    }
+
+    .team-photo {
+      width: 200px;
+      flex-shrink: 0;
+      background: rgba(255,255,255,0.05);
+      overflow: hidden;
+    }
+
+    .team-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(20%);
+    }
+
+    .team-photo-placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      background: linear-gradient(135deg, rgba(122,170,134,0.3), rgba(74,110,80,0.2));
+    }
+
+    .team-info { padding: 32px 28px; display: flex; flex-direction: column; gap: 10px; }
+
+    .team-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .team-role {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green-light);
+    }
+
+    .team-bio {
+      font-size: 14px;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.65);
+      margin-top: 4px;
+    }
+
+    /* ── PACKAGES ── */
+    #packages {
+      background: var(--cream2);
+      padding: 100px 48px;
+    }
+
+    .packages-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .pkg-card {
+      background: var(--white);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .pkg-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 60px rgba(44,74,50,0.1);
+    }
+
+    .pkg-card.featured {
+      background: var(--green-dark);
+    }
+
+    .pkg-img {
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      background: var(--green-pale);
+    }
+
+    .pkg-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .pkg-body { padding: 32px; flex: 1; display: flex; flex-direction: column; gap: 16px; }
+
+    .pkg-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .pkg-card.featured .pkg-name { color: var(--white); }
+
+    .pkg-includes {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pkg-includes li {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pkg-card.featured .pkg-includes li { color: rgba(255,255,255,0.65); }
+
+    .pkg-includes li::before {
+      content: '✓';
+      color: var(--green);
+      font-weight: 700;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .pkg-card.featured .pkg-includes li::before { color: var(--green-light); }
+
+    .pkg-footer {
+      margin-top: auto;
+      padding-top: 20px;
+      border-top: 1px solid rgba(0,0,0,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pkg-card.featured .pkg-footer { border-top-color: rgba(255,255,255,0.1); }
+
+    .pkg-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--green-dark);
+      line-height: 1;
+    }
+
+    .pkg-card.featured .pkg-price { color: var(--white); }
+
+    .pkg-price-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      margin-top: 2px;
+    }
+
+    .pkg-card.featured .pkg-price-sub { color: rgba(255,255,255,0.45); }
+
+    .btn-pkg {
+      background: var(--green-dark);
+      color: var(--white);
+      padding: 10px 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 100px;
+      transition: background 0.2s;
+    }
+
+    .btn-pkg:hover { background: var(--green); }
+
+    .pkg-card.featured .btn-pkg {
+      background: var(--white);
+      color: var(--green-dark);
+    }
+
+    .pkg-card.featured .btn-pkg:hover { background: var(--cream); }
+
+    /* ── PARTNERS ── */
+    #partners {
+      background: var(--white);
+      padding: 80px 48px;
+    }
+
+    .partners-inner { max-width: 1100px; margin: 0 auto; }
+
+    .partners-label {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .partners-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 600;
+      text-align: center;
+      color: var(--text);
+      margin-bottom: 48px;
+    }
+
+    .partners-grid {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .partner-item {
+      background: var(--cream);
+      border: 1px solid var(--cream2);
+      padding: 18px 32px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .partner-item:hover { border-color: var(--green-light); color: var(--green-dark); }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--green);
+      padding: 100px 48px;
+    }
+
+    .contact-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-left { display: flex; flex-direction: column; gap: 36px; }
+
+    .contact-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.15;
+    }
+
+    .contact-item { display: flex; flex-direction: column; gap: 6px; }
+
+    .contact-item-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .contact-item-value {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--white);
+      line-height: 1.6;
+    }
+
+    .contact-item-value a { color: var(--white); transition: opacity 0.2s; }
+    .contact-item-value a:hover { opacity: 0.7; }
+
+    .contact-hours { display: flex; flex-direction: column; gap: 6px; }
+    .hours-row { display: flex; justify-content: space-between; gap: 20px; font-size: 13px; }
+    .hours-day { color: rgba(255,255,255,0.6); }
+    .hours-time { color: var(--white); font-weight: 600; }
+
+    .social-links { display: flex; gap: 12px; }
+
+    .social-link {
+      width: 40px; height: 40px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: background 0.2s;
+    }
+
+    .social-link:hover { background: rgba(255,255,255,0.2); }
+
+    .contact-form { display: flex; flex-direction: column; gap: 14px; }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+    .form-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .form-input, .form-textarea {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--white);
+      padding: 14px 16px;
+      font-size: 14px;
+      font-family: inherit;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.35); }
+
+    .form-input:focus, .form-textarea:focus {
+      border-color: rgba(255,255,255,0.5);
+      background: rgba(255,255,255,0.14);
+    }
+
+    .form-textarea { resize: vertical; min-height: 110px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .btn-submit {
+      background: var(--white);
+      color: var(--green-dark);
+      padding: 14px 32px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s, transform 0.15s;
+      align-self: flex-start;
+    }
+
+    .btn-submit:hover { background: var(--cream); transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--green-dark);
+      padding: 48px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .footer-sub {
+      font-size: 11px;
+      color: rgba(255,255,255,0.4);
+      margin-top: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: rgba(255,255,255,0.9); }
+
+    .footer-copy {
+      font-size: 11px;
+      color: rgba(255,255,255,0.3);
+      text-align: right;
+      line-height: 1.7;
+    }
+
+    /* ── FADE IN ANIMATION ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      #hero .hero-rating { display: none; }
+      .hero-content { padding: 0 24px 60px; }
+      #intro { padding: 72px 24px; }
+      #values { padding: 72px 24px; }
+      .values-inner { grid-template-columns: 1fr; gap: 40px; }
+      #services { padding: 72px 24px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      #reviews { padding: 72px 24px; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .review-card.featured { grid-row: auto; }
+      #team { padding: 72px 24px; }
+      .team-grid { grid-template-columns: 1fr; }
+      .team-card { flex-direction: column; }
+      .team-photo { width: 100%; height: 200px; }
+      #packages { padding: 72px 24px; }
+      .packages-grid { grid-template-columns: 1fr; }
+      #partners { padding: 60px 24px; }
+      #contact { padding: 72px 24px; }
+      .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { padding: 40px 24px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-copy { text-align: left; }
+    }
+
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .intro-stats { gap: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <div class="nav-logo-name">Studio Zen</div>
+      <div class="nav-logo-tagline">Marija Bistrica · Masaža &amp; Wellness</div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#services">Usluge</a></li>
+      <li><a href="#reviews">Recenzije</a></li>
+      <li><a href="#team">O nama</a></li>
+      <li><a href="#packages">Paketi</a></li>
+      <li><a href="#contact">Kontakt</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="tel:+38598938533" class="nav-phone">+385 98 938 5339</a>
+      <a href="https://zoyya.com/StudioZEN" target="_blank" class="btn-book">Rezerviraj ↗</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot">★★★★★</span> 5.0 · 35 Google recenzija
+      </div>
+      <h1 class="hero-title">
+        Zdrava.<br>
+        Lijepa.<br>
+        <em>Sretna.</em>
+      </h1>
+      <p class="hero-sub">
+        Salon za masažu, depilaciju i njegu tijela — vaše mjesto luksuznih tretmana za ljepotu i zdravlje u Mariji Bistrici.
+      </p>
+      <div class="hero-actions">
+        <a href="https://zoyya.com/StudioZEN" target="_blank" class="btn-hero-primary">Rezerviraj termin</a>
+        <a href="#services" class="btn-hero-ghost">Pogledaj usluge →</a>
+      </div>
+    </div>
+    <div class="hero-rating">
+      <div class="hero-rating-num">5.0</div>
+      <div class="hero-rating-stars">★★★★★</div>
+      <div class="hero-rating-label">35 recenzija</div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section id="intro">
+    <div class="intro-label">Dobrodošli</div>
+    <p class="intro-title">
+      Salon za masažu, depilaciju i njegu tijela — vaše mjesto luksuznih tretmana za ljepotu i zdravlje.
+    </p>
+    <div class="intro-stats">
+      <div class="intro-stat">
+        <div class="intro-stat-num">5.0★</div>
+        <div class="intro-stat-label">Google ocjena</div>
+      </div>
+      <div class="intro-stat">
+        <div class="intro-stat-num">35+</div>
+        <div class="intro-stat-label">Recenzija</div>
+      </div>
+      <div class="intro-stat">
+        <div class="intro-stat-num">15</div>
+        <div class="intro-stat-label">Tretmana</div>
+      </div>
+      <div class="intro-stat">
+        <div class="intro-stat-num">5</div>
+        <div class="intro-stat-label">Partnera</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section id="values">
+    <div class="values-inner">
+      <div class="value-item fade-in">
+        <div class="value-icon">✨</div>
+        <div class="value-name">Inovativnost</div>
+        <p class="value-text">Jer zaslužujete najbolje za svoje tijelo. U našem salonu Studio Zen pronađite najnovije luksuzne tretmane iz svijeta zdravlja i ljepote.</p>
+      </div>
+      <div class="value-item fade-in">
+        <div class="value-icon">🌿</div>
+        <div class="value-name">Profesionalnost</div>
+        <p class="value-text">Jer trebate stručne osobe koje će vam pružiti podršku, pomoći vam da budete zdravi, lijepi i sretni te vas savjetovati.</p>
+      </div>
+      <div class="value-item fade-in">
+        <div class="value-icon">🤍</div>
+        <div class="value-name">Pouzdanost</div>
+        <p class="value-text">Jer se želite osjećati ugodno i opušteno uz tim koji voli svoj posao, brine o vašem zdravlju i pristupa vam individualno.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-header">
+      <div class="section-label">Naše usluge</div>
+      <h2 class="section-title">Sve što vaše tijelo<br><em>zaslužuje.</em></h2>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card fade-in">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80" alt="Masaža tijela" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <div class="service-name">Masaža tijela</div>
+          <p class="service-desc">Relax, sportska i plantomasaža — poboljšajte cirkulaciju, kvalitetu sna, uklonite bol i riješite se stresa!</p>
+          <span class="service-tag">Wellness</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80" alt="Depilacija" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <div class="service-name">Depilacija</div>
+          <p class="service-desc">Otkrijte egipatsku i brazilsku depilaciju — bez infekcija i urastanja dlačica. Za vašu dugotrajno glatku kožu!</p>
+          <span class="service-tag">Depilacija</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=600&q=80" alt="Njega lica" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <div class="service-name">Njega lica</div>
+          <p class="service-desc">Kemijsko čišćenje, microneedling, ultrazvučna špatula, radiofrekvencija, carbon peel, skinretin, LED maska, hidrafacial.</p>
+          <span class="service-tag">Njega lica</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80" alt="Manikura" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <div class="service-name">Manikura</div>
+          <p class="service-desc">Poboljšajte izgled i teksturu noktiju — jer lijepe i njegovane ruke su vaša posjetnica!</p>
+          <span class="service-tag">Beauty</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=600&q=80" alt="Pedikura" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <div class="service-name">Pedikura</div>
+          <p class="service-desc">Jer vaša stopala zaslužuju redovitu njegu — zdrava i njegovana stopala pomažu pravilnom držanju tijela!</p>
+          <span class="service-tag">Beauty</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1604655850855-253ef1ba3e68?auto=format&fit=crop&w=600&q=80" alt="Trajni lak" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <div class="service-name">Trajni lak</div>
+          <p class="service-desc">Dugotrajna i besprijekorna manikura u 3 koraka — uštedite svoje dragocjeno vrijeme!</p>
+          <span class="service-tag">Beauty</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=600&q=80" alt="Maderoterapija" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <div class="service-name">Maderoterapija</div>
+          <p class="service-desc">Brazilska maderoterapija — riješite se celulita na prirodan, efikasan i bezbolan način!</p>
+          <span class="service-tag">Tijelo</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80" alt="Limfna drenaža" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <div class="service-name">Limfna drenaža</div>
+          <p class="service-desc">Potaknite prokrvljenost tkiva, razgradnju celulita i izbacite višak tekućine i toksina iz tijela!</p>
+          <span class="service-tag">Tijelo</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1519985176271-adb1088fa94c?auto=format&fit=crop&w=600&q=80" alt="UZV i radiofrekvencija" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <div class="service-name">UZV i radiofrekvencija</div>
+          <p class="service-desc">Ugodnim i bezbolnim tretmanom do zategnute, pomladene kože i čvrstog tijela!</p>
+          <span class="service-tag">Tijelo</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=600&q=80" alt="Vakuum terapija" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <div class="service-name">Vakuum terapija</div>
+          <p class="service-desc">Poboljšajte opće zdravlje, smanjite bolove u tijelu i riješite se dubokih masnih naslaga na bezbolan način!</p>
+          <span class="service-tag">Tijelo</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=600&q=80" alt="Ice Sculpting" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <div class="service-name">Ice Sculpting</div>
+          <p class="service-desc">Eliminirajte celulit, zamrznite masne stanice i uklonite toksine iz svog tijela — bezbolno i prirodno!</p>
+          <span class="service-tag">Tijelo · Novost</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1510894347713-fc3ed6fdf539?auto=format&fit=crop&w=600&q=80" alt="Meso-Fit, Coffee Shape" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <div class="service-name">Meso-Fit &amp; Coffee Shape</div>
+          <p class="service-desc">Za rezultate vidljive već nakon prvog tretmana — intenzivno dvostruko djelovanje na celulit i masne naslage!</p>
+          <span class="service-tag">Tijelo</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=600&q=80" alt="Head Spa" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <div class="service-name">Head Spa</div>
+          <p class="service-desc">Riješite se stresa, opustite se i otkrijte dubinsku njegu kose i vlasišta!</p>
+          <span class="service-tag">Wellness · Novost</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80" alt="Tesla Body Sculptor" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <div class="service-name">Tesla Body Sculptor</div>
+          <p class="service-desc">Izgradite mišićnu masu i otopite suvišne masnoće dok odmarate!</p>
+          <span class="service-tag">Tijelo · Novost</span>
+        </div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=600&q=80" alt="Tecar tretman" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <div class="service-name">Tecar tretman</div>
+          <p class="service-desc">Inovativna metoda za poboljšanje cirkulacije, opuštanje mišića i smanjenje umora!</p>
+          <span class="service-tag">Wellness</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="reviews-top">
+      <div>
+        <div class="section-label">Preporuke</div>
+        <h2 class="section-title">Što kažu naši<br><em>klijenti.</em></h2>
+      </div>
+      <div class="reviews-score">
+        <div class="reviews-score-num">5.0</div>
+        <div class="reviews-score-right">
+          <div class="reviews-score-stars">★★★★★</div>
+          <div class="reviews-score-label">35 Google recenzija</div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card featured fade-in">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Već 10-tak godina trpim velike bolove i probleme s kralježnicom. Nakon prve masaže kod Snježane osjetila sam osjetno olakšanje. Izuzetno stručna i profesionalna usluga u ugodnom i opuštajućem ambijentu. Prepustite se u njene zlatne ruke!"</p>
+        <div class="review-author">Tanja Š.</div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"U studiju Zen me uvijek dočekaju s osmijehom! Jako sam zadovoljna tretmanima i preporučam svima da se prepuste u ruke ovih vrijednih i stručnih žena!"</p>
+        <div class="review-author">Doris</div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Izuzetno ljubazno i susretljivo osoblje te kvalitetna i profesionalna usluga. Čistoća i urednost salona na visokoj razini. Prezadovoljna sam omjerom usluge i cijene!"</p>
+        <div class="review-author">Ivana C.</div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Masaža tijela i depilacija vrhunski odrađene! Preporučam i tretmane lica — nećete požaliti! Osoblje je jako ljubazno, jedva čekam sljedeći tretman!"</p>
+        <div class="review-author">Ivančica</div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Odlična masaža i jako ugodna atmosfera. Sviđa mi se što imam prostor za sebe i što se drži do privatnosti i intime. Definitivno se vraćam i preporučujem svima!"</p>
+        <div class="review-author">Marko Š.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team">
+    <div class="team-inner">
+      <div class="team-header">
+        <div class="section-label">O nama</div>
+        <h2 class="section-title">Upoznajte naš <em style="color:var(--green-light)">tim.</em></h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card fade-in">
+          <div class="team-photo">
+            <div class="team-photo-placeholder">🌿</div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Snježana Pavlović</div>
+            <div class="team-role">Vlasnica · Masažna terapeutkinja</div>
+            <p class="team-bio">Snježana, vlasnica studija Zen, za sebe kaže da je sramežljiva. No, svi već dobro poznaju zlatne ruke koje vladaju u svijetu masaže! Njezina smirenost i želja da pomogne svakome vode je, kako u životu, tako i u radu.</p>
+          </div>
+        </div>
+        <div class="team-card fade-in">
+          <div class="team-photo">
+            <div class="team-photo-placeholder">🌸</div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Josipa</div>
+            <div class="team-role">Wellness terapeutkinja</div>
+            <p class="team-bio">Josipa je prava mala pčelica studija Zen — marljiva, vesela i uvijek spremna naučiti nešto novo. Briga o zdravlju glavna je nit vodilja salona, a Josipa će vam pomoći da za svoje tijelo odaberete samo najbolje!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section id="packages">
+    <div class="section-header">
+      <div class="section-label">Posebne ponude</div>
+      <h2 class="section-title">Paketi po<br><em>akcijskim cijenama.</em></h2>
+    </div>
+    <div class="packages-grid">
+
+      <div class="pkg-card fade-in">
+        <div class="pkg-img">
+          <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=700&q=80" alt="Anti Age" loading="lazy" />
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-name">Anti Age Tretman Lica</div>
+          <ul class="pkg-includes">
+            <li>Čišćenje lica</li>
+            <li>Ultrazvučna špatula</li>
+            <li>Carbon peel</li>
+            <li>Radiofrekvencija</li>
+            <li>Mesoestetic anti age ampule</li>
+          </ul>
+          <div class="pkg-footer">
+            <div>
+              <div class="pkg-price">160€</div>
+              <div class="pkg-price-sub">4 dolazaka</div>
+            </div>
+            <a href="https://zoyya.com/StudioZEN" target="_blank" class="btn-pkg">Rezerviraj</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pkg-card featured fade-in">
+        <div class="pkg-img">
+          <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=700&q=80" alt="Body Sculpt" loading="lazy" />
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-name">Body Sculpt Paket</div>
+          <ul class="pkg-includes">
+            <li>Maderoterapija</li>
+            <li>Meso Fit</li>
+            <li>Coffee Shape</li>
+            <li>Ice Sculpting</li>
+            <li>Tesla body sculpt</li>
+            <li>Mesoestetic bodyshock krema</li>
+          </ul>
+          <div class="pkg-footer">
+            <div>
+              <div class="pkg-price">190€</div>
+              <div class="pkg-price-sub">7 dolazaka</div>
+            </div>
+            <a href="https://zoyya.com/StudioZEN" target="_blank" class="btn-pkg">Rezerviraj</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pkg-card fade-in">
+        <div class="pkg-img">
+          <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=80" alt="Beauty" loading="lazy" />
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-name">Beauty Paket</div>
+          <ul class="pkg-includes">
+            <li>Pedikura</li>
+            <li>Manikura</li>
+            <li>Trajni lak</li>
+            <li>Parafinska kupka</li>
+          </ul>
+          <div class="pkg-footer">
+            <div>
+              <div class="pkg-price">60€</div>
+              <div class="pkg-price-sub">1 dolazak</div>
+            </div>
+            <a href="https://zoyya.com/StudioZEN" target="_blank" class="btn-pkg">Rezerviraj</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section id="partners">
+    <div class="partners-inner">
+      <div class="partners-label">Naši partneri</div>
+      <h2 class="partners-title">Jer zaslužujete najbolje.</h2>
+      <div class="partners-grid">
+        <div class="partner-item">Bioline Jatò</div>
+        <div class="partner-item">Bio Sculpture</div>
+        <div class="partner-item">Jana Nails</div>
+        <div class="partner-item">Herba Laboratorij</div>
+        <div class="partner-item">Mesoestetic Adria</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="contact-left">
+        <h2 class="contact-title">Kontaktirajte<br>nas.</h2>
+
+        <div class="contact-item">
+          <div class="contact-item-label">📍 Adresa</div>
+          <div class="contact-item-value">Kolodvorska ulica 96<br>Marija Bistrica</div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-label">📞 Mobitel</div>
+          <div class="contact-item-value">
+            <a href="tel:+38598938533">+385 98 938 5339</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-label">✉️ E-mail</div>
+          <div class="contact-item-value">
+            <a href="mailto:psnjezana7@gmail.com">psnjezana7@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-label">🕐 Radno vrijeme</div>
+          <div class="contact-hours">
+            <div class="hours-row">
+              <span class="hours-day">Pon — Sub</span>
+              <span class="hours-time">08:00 — 20:00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Po dogovoru</span>
+              <span class="hours-time">s klijentima</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Ned &amp; Praznici</span>
+              <span class="hours-time">Zatvoreno</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-label">Pratite nas</div>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Facebook">f</a>
+            <a href="#" class="social-link" aria-label="Instagram">◎</a>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Ime</label>
+            <input class="form-input" type="text" placeholder="Vaše ime" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Telefon</label>
+            <input class="form-input" type="tel" placeholder="+385 ..." />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">E-mail</label>
+          <input class="form-input" type="email" placeholder="vas@email.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Poruka / Željeni tretman</label>
+          <textarea class="form-textarea" placeholder="Što vas zanima ili koji tretman biste htjeli rezervirati..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Pošalji poruku →</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">Studio Zen</div>
+        <div class="footer-sub">Kolodvorska ulica 96, Marija Bistrica · OIB: 13472507848</div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#services">Usluge</a></li>
+        <li><a href="#reviews">Recenzije</a></li>
+        <li><a href="#team">O nama</a></li>
+        <li><a href="#packages">Paketi</a></li>
+        <li><a href="#contact">Kontakt</a></li>
+      </ul>
+      <div class="footer-copy">
+        © 2025 · Studio Zen, obrt za masažu<br>
+        Vl. Snježana Pavlović
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth fade-in on scroll
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 60);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    fadeEls.forEach(el => io.observe(el));
+
+    // Nav scroll effect
+    const navEl = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navEl.style.boxShadow = '0 4px 30px rgba(44,74,50,0.1)';
+      } else {
+        navEl.style.boxShadow = 'none';
+      }
+    });
+
+    // Form submit
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.btn-submit');
+      btn.textContent = 'Hvala! Javit ćemo vam se uskoro. ✓';
+      btn.style.background = 'rgba(255,255,255,0.3)';
+      btn.disabled = true;
+    }
+
+    // Stagger children of values and partners
+    document.querySelectorAll('.values-inner .value-item, .partners-grid .partner-item').forEach((el, i) => {
+      el.style.transitionDelay = `${i * 0.1}s`;
+    });
+  </script>
+</body>
+</html>
